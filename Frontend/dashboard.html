@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>⚡ TaskFlow Pro</h2>
+        </div>
+
+        <ul>
+
+            <li onclick="filterTasks('all')">🏠 Dashboard</li>
+
+            <li onclick="filterTasks('all')">📋 All Tasks</li>
+
+            <li onclick="filterTasks('Pending')">⏳ Pending</li>
+
+            <li onclick="filterTasks('Completed')">✅ Completed</li>
+
+            <li onclick="filterTasks('Overdue')">🔴 Overdue</li>
+
+            <li onclick="showAnalytics()">📊 Analytics</li>
+
+            <li onclick="logout()">🚪 Logout</li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="top-header">
+
+            <div>
+                <h1 id="welcomeText">Welcome</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search task..."
+                    onkeyup="searchTasks()"
+                >
+
+                <div class="profile-box">
+                    👤 Profile
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATS -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS SECTION -->
+        <section id="analyticsSection" class="analytics-box" style="display:none;">
+
+            <h2>Task Analytics</h2>
+
+            <canvas id="taskChart"></canvas>
+
+        </section>
+
+
+        <!-- TASK FORM -->
+        <section class="task-form">
+
+            <h2>Create New Task</h2>
+
+            <input type="hidden" id="editingTaskId">
+
+            <input type="text" id="taskTitle" placeholder="Task Title">
+
+            <input type="text" id="taskDesc" placeholder="Task Description">
+
+            <input type="date" id="taskDeadline">
+
+            <select id="taskPriority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button onclick="addTask()">+ Save Task</button>
+
+        </section>
+
+
+        <!-- TASK LIST -->
+        <section>
+
+            <h2 class="task-heading">My Tasks</h2>
+
+            <div id="taskContainer"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
